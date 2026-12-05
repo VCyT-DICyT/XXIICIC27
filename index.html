@@ -300,6 +300,17 @@ tr:last-child td{border-bottom:0}
 .mapa iframe{display:block;width:100%;height:360px;border:0}
 .mapa figcaption{padding:10px 16px;font-size:.88rem;color:var(--muted)}
 @media (max-width:640px){.mapa iframe{height:280px}}
+.keynote{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;padding:26px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(14,28,48,.5)}
+.kn-foto{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--surface),0 0 0 7px var(--neon)}
+.kn-cuerpo{display:grid;gap:10px;min-width:0}
+.kn-titulo{margin:0;font-family:var(--f-display);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.25}
+.kn-ponente{margin:0;color:var(--muted);font-size:.95rem;text-align:left!important;-webkit-hyphens:manual!important;hyphens:manual!important}
+.kn-ponente b{color:var(--ink);font-size:1.05rem}
+.kn-cierre{font-style:italic;border-left:3px solid var(--neon);padding-left:12px}
+.kn-bio summary{cursor:pointer;font-weight:600;color:var(--sea)}
+.kn-bio p{margin:10px 0 0}
+.kn-links{font-size:.9rem;text-align:left!important}
+@media (max-width:700px){.keynote p{text-align:left!important;-webkit-hyphens:manual!important;hyphens:manual!important}.keynote{grid-template-columns:1fr;justify-items:start;padding:20px}.kn-foto{width:140px;height:140px}}
 .btn-pdf{display:inline-block;padding:10px 16px;border-radius:6px;background:var(--sea);color:var(--surface);font-weight:600;text-decoration:none;font-size:.92rem}
 .btn-pdf:hover{opacity:.9}
 .cover.old{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom:6px solid var(--muted);box-shadow:none}
@@ -1295,7 +1306,24 @@ main .grid3 .card p,main .area p{text-align:left;-webkit-hyphens:manual;hyphens:
     <div class="head"><span class="eyebrow">Programa</span><h2>Agenda académica</h2>
       <p>Conferencias magistrales, simposios, paneles, cursos, talleres, pósteres e investigaciones concurrentes, del martes 22 al viernes 25 de junio de 2027. El acto inaugural será el martes 22 y las sesiones académicas, del miércoles 23 al viernes 25.</p></div>
     <h3>Conferencias magistrales</h3>
-    <div class="grid2" data-lista="conferencistas"><div class="card"><h3>Conferencistas por confirmar</h3><p><span class="pending">Por completar</span> Nombre, institución, país y título de cada conferencia.</p></div></div>
+    <div class="stack" data-lista="conferencistas" style="gap:16px">
+      <article class="keynote">
+        <img class="kn-foto" src="foto-conf-juanjo-mena.jpg" alt="Dr. Juan José (Juanjo) Mena Marcos" width="480" height="480" loading="lazy">
+        <div class="kn-cuerpo">
+          <span class="eyebrow">Conferencia magistral · Ciencias Sociales y Humanísticas</span>
+          <h3 class="kn-titulo">Agentes de IA aplicados a la enseñanza: formación del profesorado y responsabilidad profesional</h3>
+          <p class="kn-ponente"><b>Dr. Juan José (Juanjo) Mena Marcos</b><br>Catedrático y director del Departamento de Didáctica, Organización y Métodos de Investigación · Universidad de Salamanca, España</p>
+          <p>¿Cómo puede un agente de inteligencia artificial ayudarnos a preparar una clase, ensayar una tutoría o dar mejores comentarios al alumnado? ¿Qué podemos delegar y qué debemos seguir decidiendo como docentes? Esta conferencia se centrará en mostrar qué son los agentes de IA y cómo pueden apoyar la formación del profesorado. Se analizará cómo utilizarlos para explorar actividades, diseñar programas y revisar propuestas de evaluación. A partir de investigaciones recientes, examinaremos sus posibilidades, sus errores y las precauciones necesarias para usarlos con criterio.</p>
+          <p class="kn-cierre">Una invitación a descubrir usos prácticos de la IA y salir con ideas para la próxima clase, manteniendo el juicio docente en el centro de las decisiones.</p>
+          <details class="kn-bio">
+            <summary>Sobre el conferencista</summary>
+            <p>Juanjo Mena es catedrático de la Universidad de Salamanca y director del Departamento de Didáctica, Organización y Métodos de Investigación. Lidera el Grupo de Investigación Interdisciplinar sobre Inteligencia Digital en Procesos Educativos (INDIE) y es director de la International Study Association on Teachers and Teaching (ISATT). Su investigación aborda la formación y el desarrollo profesional del profesorado, la práctica reflexiva, la mentoría y el uso educativo de las tecnologías digitales. Sus publicaciones recientes estudian la inteligencia artificial en la formación docente. Ha sido profesor afiliado de la Universidad de British Columbia y profesor visitante en universidades de distintos países. Recibió una Beca Leonardo de investigación de la Fundación BBVA en 2022.</p>
+            <p class="kn-links"><a href="https://orcid.org/0000-0002-6925-889X" target="_blank" rel="noopener">ORCID</a> · <a href="https://scholar.google.com.mx/citations?user=8HCPIvYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://indieusal.es/" target="_blank" rel="noopener">Grupo INDIE</a></p>
+          </details>
+        </div>
+      </article>
+      <div class="card"><h3>Próximas conferencias magistrales</h3><p>Se anunciarán los demás conferencistas a medida que se confirme su participación.</p></div>
+    </div>
     <h3 style="margin-top:12px">Programa por días</h3>
     <div class="tablewrap">
       <table>
