@@ -326,6 +326,11 @@ tr:last-child td{border-bottom:0}
 .kn-bio p{margin:10px 0 0}
 .kn-links{font-size:.9rem;text-align:left!important}
 @media (max-width:700px){.keynote p{text-align:left!important;-webkit-hyphens:manual!important;hyphens:manual!important}.keynote{grid-template-columns:1fr;justify-items:start;padding:20px}.kn-foto{width:140px;height:140px}}
+.vencida h5,.vencida > div > p,.vencida time,.mini-fases li.vencida b,.mini-fases li.vencida > span{text-decoration:line-through;text-decoration-color:var(--sargazo);text-decoration-thickness:2px;opacity:.75}
+.mini-fases li.vencida > span .cerrada{text-decoration:none}
+.vencida .fase-n{background:var(--sargazo);box-shadow:0 0 0 4px color-mix(in srgb,var(--sargazo) 18%,transparent)}
+.mini-fases li.vencida{border-left-color:var(--sargazo)}
+.cerrada{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--sargazo);color:#fff;font-style:normal;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;opacity:1}
 .btn-pdf{display:inline-block;padding:10px 16px;border-radius:6px;background:var(--sea);color:var(--surface);font-weight:600;text-decoration:none;font-size:.92rem}
 .btn-pdf:hover{opacity:.9}
 .cover.old{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom:6px solid var(--muted);box-shadow:none}
@@ -1097,10 +1102,10 @@ main .grid3 .card p,main .area p{text-align:left;-webkit-hyphens:manual;hyphens:
           </header>
 
           <ol class="fases">
-            <li class="fase">
+            <li class="fase vencida">
               <span class="fase-n">1</span>
               <div>
-                <span class="fase-tag">Fase 1 · Coordinador/a</span>
+                <span class="fase-tag">Fase 1 · Coordinador/a <em class="cerrada">Plazo vencido</em></span>
                 <h5>Propuesta del simposio</h5>
                 <p>El coordinador o la coordinadora somete la propuesta del simposio: título, fundamentación científica, objetivos y relación de ponentes.</p>
                 <time>27 oct – 15 dic 2026</time>
@@ -1268,7 +1273,7 @@ main .grid3 .card p,main .area p{text-align:left;-webkit-hyphens:manual;hyphens:
         </p>
 
         <ol class="mini-fases">
-          <li><b>Fase 1 · Propuesta del simposio</b><span>27 oct – 15 dic 2026</span></li>
+          <li class="vencida"><b>Fase 1 · Propuesta del simposio</b><span>27 oct – 15 dic 2026 <em class="cerrada">Plazo vencido</em></span></li>
           <li class="r"><b>Evaluación del Comité Científico</b><span>16 dic 2026 – 10 ene 2027</span></li>
           <li><b>Fase 2 · Resúmenes de los simposios aprobados</b><span>Hasta el 15 abr 2027</span></li>
         </ol>
