@@ -333,6 +333,44 @@ tr:last-child td{border-bottom:0}
 .vencida .fase-n{background:var(--sargazo);box-shadow:0 0 0 4px color-mix(in srgb,var(--sargazo) 18%,transparent)}
 .mini-fases li.vencida{border-left-color:var(--sargazo)}
 .cerrada{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--sargazo);color:#fff;font-style:normal;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;opacity:1}
+/* Etapa en proceso: sitio.js pone .en-curso entre data-desde y data-hasta (hora de Santo Domingo) */
+.en-proceso{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--neon);color:#0E1C30;font-style:normal;font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.en-proceso[hidden]{display:none}
+.en-proceso::before{content:"";width:7px;height:7px;border-radius:50%;background:#0E1C30;animation:en-proceso 1.6s ease-in-out infinite}
+@keyframes en-proceso{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.en-proceso::before{animation:none}}
+@property --ep-giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fase.en-curso > div{position:relative;isolation:isolate;padding:14px 14px 13px;border-radius:14px;color:#f3f6fb;border:2px solid transparent;
+  background:radial-gradient(120% 90% at 100% 0,rgba(114,212,112,.30),transparent 60%) padding-box,radial-gradient(110% 90% at 0 100%,rgba(98,146,198,.38),transparent 62%) padding-box,linear-gradient(#0E1C30,#0E1C30) padding-box,conic-gradient(from var(--ep-giro),#2c5a48,#72D470 14%,#eaffea 20%,#72D470 26%,#2c5a48 42%,#34608f 58%,#6292C6 72%,#34608f 86%,#2c5a48) border-box;
+  box-shadow:0 10px 30px -10px rgba(14,28,48,.55),0 0 26px -4px rgba(114,212,112,.55);animation:ep-giro 5s linear infinite}
+/* Destellos bioluminiscentes, como los de la portada */
+.fase.en-curso > div::before,.fase.en-curso > div::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px;pointer-events:none;
+  background:radial-gradient(circle at 88% 30%,#eaffea 0 1.2px,rgba(114,212,112,.55) 2px,transparent 6px),radial-gradient(circle at 62% 12%,#72D470 0 1px,transparent 4px),radial-gradient(circle at 94% 66%,#a9cbf0 0 1px,rgba(98,146,198,.5) 2px,transparent 5px),radial-gradient(circle at 40% 94%,#72D470 0 1px,transparent 4px);animation:ep-brillo 3.4s ease-in-out infinite}
+.fase.en-curso > div::after{transform:scaleY(-1);animation-delay:-1.7s}
+.fase.en-curso .fase-tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#9be39a}
+.fase.en-curso .en-proceso{margin:0;padding:3px 11px;font-size:.72rem;background:linear-gradient(100deg,#72D470 35%,#f1fff0 50%,#72D470 65%) 100% 0/280% 100%;box-shadow:0 0 14px rgba(114,212,112,.75);animation:ep-barrido 3.2s ease-in-out infinite}
+.fase.en-curso h5{font-size:1.12rem;margin:7px 0 4px;color:#fff;opacity:1}
+.fase.en-curso p{color:#cdd8e8}
+.fase.en-curso time{background:rgba(114,212,112,.16);color:#eaffea;opacity:1}
+.fase.en-curso .fase-n{background:#72D470;color:#0E1C30;border-color:#72D470;animation:ep-onda 2.2s ease-out infinite}
+/* Mientras está en proceso, un aro girando sustituye al visto (que parecería «terminado») */
+.fase.en-curso .fase-n svg{display:none}
+.fase.en-curso .fase-n::before{content:"";width:9px;height:9px;border-radius:50%;border:2.5px solid #0E1C30;border-right-color:transparent;animation:ep-aro 1.5s linear infinite}
+@keyframes ep-aro{to{transform:rotate(360deg)}}
+.ep-avance[hidden]{display:none}
+.ep-avance{margin-top:12px}
+.ep-pista{position:relative;height:6px;margin-right:5px;border-radius:99px;background:rgba(255,255,255,.16)}
+.ep-pista i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#6292C6,#72D470);transform-origin:left;animation:ep-llenar 1.6s cubic-bezier(.2,.7,.2,1) both}
+.ep-pista i::after{content:"";position:absolute;right:-6px;top:-3px;width:12px;height:12px;border-radius:50%;background:#eaffea;box-shadow:0 0 8px 2px #72D470,0 0 20px 5px rgba(114,212,112,.6)}
+.ep-dias{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:9px;font-family:var(--f-mono);font-size:.74rem;color:#cdd8e8}
+.ep-dias b{color:#9be39a}
+@keyframes ep-giro{to{--ep-giro:360deg}}
+@keyframes ep-brillo{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes ep-barrido{0%,35%{background-position:100% 0}85%,100%{background-position:0 0}}
+@keyframes ep-onda{0%{box-shadow:0 0 0 0 rgba(114,212,112,.7)}100%{box-shadow:0 0 0 14px rgba(114,212,112,0)}}
+@keyframes ep-llenar{from{width:0}}
+@media (prefers-reduced-motion:reduce){.fase.en-curso *,.fase.en-curso .fase-n::before,.fase.en-curso .en-proceso::before,.fase.en-curso > div,.fase.en-curso > div::before,.fase.en-curso > div::after{animation:none!important}}
+.mini-fases li.en-curso{opacity:1;padding-top:5px;padding-bottom:5px;border-left:3px solid var(--neon);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--neon) 14%,var(--surface))}
 /* Noticias */
 .tab-nov{position:relative}
 .nov-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sargazo);margin-left:6px;vertical-align:2px;box-shadow:0 0 0 0 rgba(194,53,57,.6);animation:latidoRojo 1.8s infinite}
@@ -1177,13 +1215,14 @@ main .grid3 .card p,main .area p{text-align:left;-webkit-hyphens:manual;hyphens:
                 <time>27 oct – 15 dic 2026</time>
               </div>
             </li>
-            <li class="fase fase-rev">
+            <li class="fase fase-rev" data-desde="2026-12-16" data-hasta="2027-01-10">
               <span class="fase-n" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
               <div>
-                <span class="fase-tag">Comité Científico</span>
+                <span class="fase-tag">Comité Científico <em class="en-proceso" hidden>En proceso</em></span>
                 <h5>Evaluación y dictamen</h5>
                 <p>El Comité Científico evalúa la pertinencia, la calidad y la coherencia temática de cada propuesta y notifica su dictamen a la coordinación.</p>
                 <time>16 dic 2026 – 10 ene 2027</time>
+                <div class="ep-avance" hidden><div class="ep-pista" aria-hidden="true"><i></i></div><div class="ep-dias"><b></b><span></span></div></div>
               </div>
             </li>
             <li class="fase">
@@ -1340,7 +1379,7 @@ main .grid3 .card p,main .area p{text-align:left;-webkit-hyphens:manual;hyphens:
 
         <ol class="mini-fases">
           <li class="vencida"><b>Fase 1 · Propuesta del simposio</b><span>27 oct – 15 dic 2026 <em class="cerrada">Plazo vencido</em></span></li>
-          <li class="r"><b>Evaluación del Comité Científico</b><span>16 dic 2026 – 10 ene 2027</span></li>
+          <li class="r" data-desde="2026-12-16" data-hasta="2027-01-10"><b>Evaluación del Comité Científico</b><span>16 dic 2026 – 10 ene 2027 <em class="en-proceso" hidden>En proceso</em></span></li>
           <li><b>Fase 2 · Resúmenes de los simposios aprobados</b><span>Hasta el 15 abr 2027</span></li>
         </ol>
 

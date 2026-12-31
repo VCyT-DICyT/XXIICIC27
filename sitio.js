@@ -166,4 +166,23 @@
   h.hidden=false; pos(); window.addEventListener('resize',pos); window.addEventListener('hashchange',function(){setTimeout(pos,50)});
 })();
 
+/* Distintivo «En proceso»: visible desde el inicio de data-desde hasta el final de data-hasta, hora de Santo Domingo (UTC-4) */
+(function(){
+  var etapas=[].slice.call(document.querySelectorAll('[data-desde][data-hasta]')); if(!etapas.length) return;
+  function marcar(){
+    var n=Date.now();
+    etapas.forEach(function(e){
+      var ini=Date.parse(e.getAttribute('data-desde')+'T00:00:00-04:00'), fin=Date.parse(e.getAttribute('data-hasta')+'T00:00:00-04:00')+864e5;
+      var si=n>=ini&&n<fin, d=e.querySelector('.en-proceso');
+      e.classList.toggle('en-curso',si); if(d) d.hidden=!si;
+      var a=e.querySelector('.ep-avance'); if(!a) return; a.hidden=!si; if(!si) return;
+      var total=Math.round((fin-ini)/864e5), dia=Math.floor((n-ini)/864e5)+1, faltan=total-dia;
+      a.querySelector('i').style.width=(dia/total*100)+'%';
+      a.querySelector('b').textContent='Día '+dia+' de '+total;
+      a.querySelector('.ep-dias span').textContent=faltan>1?'faltan '+faltan+' días':(faltan===1?'falta 1 día':'último día');
+    });
+  }
+  marcar(); setInterval(marcar,60000);
+})();
+
 window.goatcounter={path:function(){return location.pathname+(location.hash||'#inicio')}};
