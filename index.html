@@ -452,6 +452,18 @@ main .grid3 .card p,main .area p{text-align:left;-webkit-hyphens:manual;hyphens:
 .card.host .eyebrow,.sede-head .eyebrow{color:var(--unphu)}
 #sede .card{border-top:4px solid var(--unphu)}
 </style>
+<style id="navidad">
+/* NAVIDAD (temporal): gorro sobre el logo del XXII CIC, en la barra superior y en la portada.
+   Para quitarlo, borre este bloque <style id="navidad"> completo. Los archivos del logo no se modificaron. */
+:root{--gorro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Cpath d='M9 30C11 14 20 4 31 5c8 1 13 7 14 15-4-4-7-5-10-4 3 4 4 9 4 14z' fill='%23ce1126' stroke='%238f0b1a' stroke-width='1'/%3E%3Crect x='5' y='27' width='38' height='10' rx='5' fill='%23fff' stroke='%239aa8bf' stroke-width='1.5'/%3E%3Ccircle cx='44' cy='22' r='5' fill='%23fff' stroke='%239aa8bf' stroke-width='1.5'/%3E%3C/svg%3E")}
+.brand{position:relative}
+.brand::after,.hero h1.logo-h1::before{content:"";position:absolute;z-index:2;pointer-events:none;background:var(--gorro) center/contain no-repeat;transform:rotate(-10deg)}
+.top .wrap{padding-top:18px}
+.brand::after{right:144px;top:50%;margin-top:-41px;width:36px;height:29px}
+.hero h1.logo-h1{position:relative;margin-top:44px}
+.hero h1.logo-h1::before{--w:min(100%,600px);left:calc(var(--w)*-.005);bottom:72%;width:calc(var(--w)*.15);aspect-ratio:5/4}
+@media (max-width:420px){.brand::after{right:105px;margin-top:-30px;width:27px;height:22px}}
+</style>
 </head>
 <body>
 
